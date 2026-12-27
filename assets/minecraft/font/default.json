@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "magmaworld:font/menu_bg.png",
+      "ascent": 12,
+      "height": 128,
+      "chars": [
+        "\uE100"
+      ]
+    }
+  ]
+}
