@@ -15,9 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Ensure placeholder hud_icons.png exists
+        run: |
+          TARGET="assets/magmaworld/textures/font/hud_icons.png"
+          if [ ! -f "$TARGET" ]; then
+            mkdir -p "$(dirname "$TARGET")"
+            python3 - <<'EOF'
+            import struct, zlib
+            w, h = 96, 16
+            raw = b"".join(b"\x00" + b"\x00\x00\x00\x00" * w for _ in range(h))
+            def chunk(t, d):
+                return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+            ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
+            png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+            with open("assets/magmaworld/textures/font/hud_icons.png", "wb") as f:
+                f.write(png)
+            EOF
+          fi
+
       - name: Pack zip
         run: |
-          zip -r MagmaWorld-RP.zip pack.mcmeta assets pack.png -x "*.git*" || zip -r MagmaWorld-RP.zip pack.mcmeta
+          zip -r MagmaWorld-RP.zip pack.mcmeta assets pack.png -x "*.git*" || zip -r MagmaWorld-RP.zip pack.mcmeta assets
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
