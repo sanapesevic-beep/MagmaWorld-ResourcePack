@@ -2,9 +2,9 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "magmaworld:font/menu_bg.png",
+      "file": "magmaworld:textures/font/menu_bg.png",
       "ascent": 14,
-      "height": 180,
+      "height": 140,
       "chars": [
         "\uE100"
       ]
