@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "magmaworld:font/hud_icons.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\uE001\uE002\uE003\uE004\uE005\uE006"
+      ]
+    }
+  ]
+}
