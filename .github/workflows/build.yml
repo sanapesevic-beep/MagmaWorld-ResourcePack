@@ -1,0 +1,29 @@
+name: Build Resource Pack
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pack zip
+        run: |
+          zip -r MagmaWorld-RP.zip pack.mcmeta assets pack.png -x "*.git*" || zip -r MagmaWorld-RP.zip pack.mcmeta
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: MagmaWorld Resource Pack (Latest)
+          files: MagmaWorld-RP.zip
+          make_latest: true
+          
